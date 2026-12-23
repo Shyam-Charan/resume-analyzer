@@ -29,7 +29,7 @@ def test_analyze_ranks_uploaded_text_resumes():
     payload = response.json()
     assert payload["resume_count"] == 2
     assert payload["candidates"][0]["rank"] == 1
-    assert "Python" in payload["candidates"][0]["matched_skills"]
+    assert "python" in payload["candidates"][0]["matched_skills"]
     assert payload["semantic_enabled"] is False
 
 
