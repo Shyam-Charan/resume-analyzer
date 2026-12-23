@@ -80,6 +80,22 @@ python src/main.py resume_a.pdf resume_b.pdf resume_c.pdf job_description.pdf
 python -m pytest -q
 ```
 
+## HTTP API (v2.0 development branch)
+
+A FastAPI upload endpoint is available on the `resume-ready/resume-intelligence-v2`
+branch. It accepts one job description and multiple PDF/TXT/MD resumes, then returns
+ranked candidates with skill matches, missing skills and similarity scores. Optional
+semantic mode adds requirement-level retrieval evidence.
+
+```bash
+python -m pip install -r requirements-api.txt
+uvicorn api.main:app --reload
+```
+
+OpenAPI UI: `http://127.0.0.1:8000/docs`. See [docs/API.md](docs/API.md) for request
+fields, limits, data handling and known limitations. Uploaded files are processed in
+temporary storage; scanned-PDF OCR and calibrated hiring decisions are not implemented.
+
 ## Limitations / next steps
 
 - The keyword analysis uses a fixed skill vocabulary and exact-phrase matching, with no synonym handling.
